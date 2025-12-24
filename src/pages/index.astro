@@ -1,11 +1,46 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const telefono = "549XXXXXXXXXX"; // después lo cambiamos
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owen Smash Burger</title>
+  </head>
+
+  <body style="margin:0; background:#000; color:#fff; font-family:system-ui;">
+    <main style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; text-align:center; padding:24px;">
+
+      <!-- LOGO -->
+      <img 
+        src="/owen-logo.png" 
+        alt="Owen Smash Burger"
+        style="max-width:320px; width:100%;"
+      />
+
+      <!-- FRASE -->
+      <h1 style="font-size:2rem; margin:0;">
+        Smash burgers 🍔
+      </h1>
+
+      <!-- CTA -->
+      <a
+        href={`https://wa.me/${telefono}`}
+        style="
+          background:#f5b301;
+          color:#000;
+          padding:14px 28px;
+          border-radius:8px;
+          text-decoration:none;
+          font-weight:700;
+          font-size:1.1rem;
+        "
+      >
+        Pedir por WhatsApp
+      </a>
+
+    </main>
+  </body>
+</html>
