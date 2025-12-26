@@ -1,0 +1,5 @@
+[
+  { "id":"smash-clasica", "nombre":"Smash Clásica", "descripcion":"Doble smash, cheddar, cebolla y salsa Owen.", "precio":"Consultar", "tags":["Más pedida"] },
+  { "id":"smash-bacon", "nombre":"Smash Bacon", "descripcion":"Doble smash, cheddar, bacon crocante y salsa especial.", "precio":"Consultar", "tags":["Bacon"] },
+  { "id":"combo-smash", "nombre":"Combo Smash", "descripcion":"Burger + papas + bebida (según disponibilidad).", "precio":"Consultar", "tags":["Combo"] }
+]

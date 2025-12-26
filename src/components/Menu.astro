@@ -1,0 +1,33 @@
+---
+import menu from "../data/menu.json";
+import WhatsAppLink from "./WhatsAppLink.astro";
+const { phone = "54911XXXXXXXXXX" } = Astro.props;
+---
+<section id="menu" class="section">
+  <div class="container">
+    <h2 style="margin:0 0 10px;">Menú</h2>
+    <p style="margin:0 0 24px; color:var(--muted); line-height:1.5;">
+      Elegí tu smash y pedí por WhatsApp.
+    </p>
+
+    <div class="grid cols-3">
+      {menu.map((item) => (
+        <article class="card" style="padding:16px;">
+          <div style="display:flex; justify-content:space-between; gap:12px; align-items:flex-start;">
+            <div>
+              <h3 style="margin:0 0 8px; font-size:1.15rem;">{item.nombre}</h3>
+              <p style="margin:0 0 12px; color:var(--muted); line-height:1.45;">{item.descripcion}</p>
+            </div>
+            <div class="badge" style="white-space:nowrap;">{item.precio}</div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin: 0 0 14px;">
+            {(item.tags ?? []).map((t) => <span class="badge">{t}</span>)}
+          </div>
+
+          <WhatsAppLink phone={phone} text={`Hola! Quiero pedir: ${item.nombre}.`} label="Pedir este" className="btn small primary"/>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

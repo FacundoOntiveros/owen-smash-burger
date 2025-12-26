@@ -1,0 +1,44 @@
+---
+interface Props {
+  address?: string;
+  hours?: string[];
+  mapsUrl?: string;
+}
+
+const {
+  address = "Almafuerte y Estrada (referencia acá)",
+  hours = ["Mar a Dom: 19:00 a 01:00"],
+  mapsUrl = "https://www.google.com/maps",
+} = Astro.props as Props;
+---
+
+<section id="ubicacion" class="section">
+  <div class="container">
+    <h2 style="margin:0 0 10px;">Ubicación y horarios</h2>
+    <p style="margin:0 0 24px; color:var(--muted); line-height:1.5;">
+      Encontranos y pedí más rápido.
+    </p>
+
+    <div class="grid cols-2">
+      <div class="card" style="padding:16px;">
+        <h3 style="margin:0 0 10px;">📍 Dónde estamos</h3>
+        <p style="margin:0 0 14px; color:var(--muted); line-height:1.45;">
+          {address}
+        </p>
+        <a class="btn" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+          Abrir en Maps
+        </a>
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <h3 style="margin:0 0 10px;">🕒 Horarios</h3>
+        <ul style="margin:0; padding-left:18px; color:var(--muted); line-height:1.7;">
+          {hours.map((h) => (
+            <li>{h}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+

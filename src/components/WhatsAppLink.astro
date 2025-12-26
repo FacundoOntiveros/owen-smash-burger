@@ -1,0 +1,11 @@
+---
+const {
+  phone = "54911XXXXXXXXXX",
+  text = "Hola! Quiero hacer un pedido en Owen Smash.",
+  className = "btn primary",
+  label = "Pedir por WhatsApp"
+} = Astro.props;
+
+const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+---
+<a class={className} href={url} target="_blank" rel="noopener noreferrer">{label}</a>
