@@ -1,0 +1,20 @@
+  [
+  {
+    "id": "hero1",
+    "title": "OWEN SMASH",
+    "subtitle": "Smash burgers al punto. Pedí por WhatsApp y te lo preparamos.",
+    "image": "/images/hero/hero-1.jpg"
+  },
+  {
+    "id": "hero2",
+    "title": "OWEN SMASH",
+    "subtitle": "Carne crocante, queso fundido y pan tostado.",
+    "image": "/images/hero/hero-2.jpg"
+  },
+  {
+    "id": "hero3",
+    "title": "OWEN SMASH",
+    "subtitle": "Hamburguesas que se sienten desde la primera mordida.",
+    "image": "/images/hero/hero-3.jpg"
+  }
+]

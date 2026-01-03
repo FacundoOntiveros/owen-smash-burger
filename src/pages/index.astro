@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import Hero from "../components/Hero.astro";
+import HeroCampaignSlider from "../components/HeroCampaignSlider.astro";
+import ProductCarousel from "../components/ProductCarousel.astro";
 import Menu from "../components/Menu.astro";
 import LocationHours from "../components/LocationHours.astro";
 import Footer from "../components/Footer.astro";
@@ -16,18 +18,16 @@ const PHONE = "54911XXXXXXXXXX";
     <meta name="description" content="Owen Smash: smash burgers, combos y pedidos por WhatsApp." />
   </head>
 
-  <body>
-    <Hero phone={PHONE} />
+ <body>
+  {/*
+  <Hero phone={PHONE} />
+  */}
+    <HeroCampaignSlider phone={PHONE} />
+  <main>
+    <Menu phone={PHONE} />
+    <LocationHours />
+  </main>
 
-    <main>
-      <Menu phone={PHONE} />
-      <LocationHours
-        address="Almafuerte y Estrada (referencia exacta acá)"
-        hours={["Mar a Dom: 19:00 a 01:00"]}
-        mapsUrl="https://www.google.com/maps"
-      />
-    </main>
-
-    <Footer />
-  </body>
+  <Footer />
+</body>
 </html>

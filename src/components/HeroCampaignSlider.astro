@@ -1,0 +1,155 @@
+---
+import campaigns from "../data/campaigns.json";
+import WhatsAppLink from "./WhatsAppLink.astro";
+
+interface Campaign {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+}
+
+const slides = campaigns as Campaign[];
+const { phone = "54911XXXXXXXXXX" } = Astro.props as { phone?: string };
+---
+
+<section class="campaign" aria-label="Campañas">
+  <div class="track">
+    {slides.map((s, i) => (
+      <article
+        class={`slide ${i === 0 ? "is-active" : ""}`}
+        style={`--bg:url(${s.image});`}
+      >
+        <div class="overlay">
+          <div class="content">
+            <h1>OWEN SMASH</h1>
+            <p>Smash burgers al punto. Pedí por WhatsApp y te lo preparamos.</p>
+
+            <div class="actions">
+              <WhatsAppLink
+                phone={phone}
+                text="Hola! Quiero hacer un pedido en Owen Smash."
+                label="Pedir por WhatsApp"
+                className="btn primary"
+              />
+              <a href="#menu" class="btn">Ver menú</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+.campaign {
+  height: 100vh;
+  min-height: 560px;
+  position: relative;
+  overflow: hidden;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ahora es fade: slides apiladas */
+.slide {
+  position: absolute;
+  inset: 0;
+  background-image: var(--bg);
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,.55),
+    rgba(0,0,0,.75)
+  );
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.content {
+  max-width: 520px;
+  padding: 24px;
+}
+
+/* corregido: vos usabas h1 en el markup */
+.content h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.1;
+  margin: 0 0 12px;
+}
+
+.content p {
+  font-size: 16px;
+  opacity: .9;
+  margin: 0 0 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Mobile: overlay más “seguro” para legibilidad */
+@media (max-width: 640px){
+  .slide{
+    background-position: center top;
+    align-items: flex-end;
+  }
+
+  .overlay{
+    align-items:flex-end;
+    padding-bottom: 56px;
+    background: linear-gradient(
+      180deg,
+      rgba(0,0,0,.15) 0%,
+      rgba(0,0,0,.45) 45%,
+      rgba(0,0,0,.80) 100%
+    );
+  }
+
+  .content p{
+    max-width: 42ch;
+  }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce){
+  .slide{
+    transition: none;
+  }
+}
+</style>
+
+<script is:inline>
+  const slides = Array.from(document.querySelectorAll(".campaign .slide"));
+  if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove("is-active");
+      i = (i + 1) % slides.length;
+      slides[i].classList.add("is-active");
+    }, 5500); // 5.5s por imagen
+  }
+</script>
+
